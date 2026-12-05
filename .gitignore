@@ -1,0 +1,59 @@
+# ==========================================
+# AI Music Producer & Suno MCP Agent Harness
+# ==========================================
+
+# 1. Secrets, Environment Variables & Local MCP Configs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secret*
+*token*
+mcp_config.json
+settings.json
+
+# 2. Large Audio, Video & Exported Media Files
+# (Keep track metadata in tracks/*.md, ignore heavy binary exports)
+*.mp3
+*.wav
+*.flac
+*.aac
+*.ogg
+*.m4a
+*.mp4
+*.mov
+*.webm
+exports/
+audio_exports/
+renders/
+
+# 3. Temporary Files & Unfinished Drafts
+temp/
+tmp/
+.cache/
+tracks/*-draft.md
+!tracks/_TEMPLATE.md
+
+# 4. Node.js & npx / mcp-remote Cache & Logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.mcp-remote/
+
+# 5. Operating System & IDE Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
