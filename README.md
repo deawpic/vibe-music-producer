@@ -1,80 +1,129 @@
-# 🎵 AI Music Producer & Songwriter Agent Harness
+# Vibe Music Producer — Universal Multi-Platform AI Music Agent Harness
 
-Agent Harness สำหรับเปลี่ยน AI Coding Agent (Antigravity Desktop / `agy` CLI / Claude Code / Codex) ให้ทำงานเป็น **โปรดิวเซอร์เพลงและนักแต่งเพลงมืออาชีพ** ร่วมกับ **Suno MCP (`https://api.suno.com/mcp`)** รองรับการแต่งเพลงทั้ง **ภาษาไทย** และ **ภาษาอังกฤษ**
+Agent Harness ระดับโปรดักชันที่เปลี่ยน AI Coding Agent (Antigravity Desktop / `agy` CLI / Claude Code / Claude Desktop / Codex / Cursor) ให้กลายเป็น **โปรดิวเซอร์เพลง นักแต่งเพลง วิศวกรมิกซ์ และมาสเตอร์เสียงระดับมืออาชีพ** ด้วยประสบการณ์แบบ **Vibe Producing** (สั่งงานด้วยภาษาธรรมชาติง่ายๆ คล้าย Vibe Coding)
 
----
-
-## ✨ ฟีเจอร์หลัก (Key Features)
-
-- **Credit Protection (Approval Gate):** แสดง `Title`, `Style Prompt` (พร้อมนับจำนวนตัวอักษร) และ `Lyrics` ให้คุณตรวจยืนยันทุกครั้งก่อนสั่ง Generate / Extend / Cover ผ่าน Suno MCP เพื่อป้องกันการใช้เครดิตโดยไม่ตั้งใจ
-- **Strict Style Prompt Control:** บังคับสูตรเขียน Style Prompt ความยาวไม่เกิน 200 ตัวอักษร และป้องกันการใส่ชื่อศิลปินจริงหรือชื่อวงดนตรีเพื่อหลีกเลี่ยงปัญหาลิขสิทธิ์
-- **Thai & International Lyricist:** รองรับการใส่ Suno Metatags (`[Intro]`, `[Verse]`, `[Chorus]`, `[Bridge]`, `[Outro]` ฯลฯ) การคุมพยางค์ลงจังหวะ และการวางสัมผัสสระ/สัมผัสอักษรตามแนวเพลง (T-Pop, Thai Indie, Lo-fi, Rock, ลูกทุ่ง)
-- **Track Workspace & Version Control:** บันทึกข้อมูลเพลง เนื้อร้อง Track ID และประวัติการแก้ไขทุกเวอร์ชันลงในโฟลเดอร์ `tracks/<YYYY-MM-DD>-<song-slug>.md` อัตโนมัติ
+- **สร้างเพลงได้ทุกแนว ทุกสไตล์ ทั่วโลก:** T-Pop, Thai Indie, ลูกทุ่ง, หมอลำ Fusion, K-Pop, J-Pop/City Pop, Pop, Hip-Hop/Trap/Drill, R&B/Neo-Soul, Lo-fi, EDM/House/Techno/DnB/Phonk/Synthwave, Rock/Metal/Shoegaze, Jazz/Bossa Nova/Funk, Orchestral/Film Score, Game OST/8-bit, Ambient และ Cross-Genre Fusion
+- **ไม่จำกัดแค่ Suno (รองรับ 29+ แพลตฟอร์มทั้ง 7 กลุ่ม):** ครอบคลุม 4 กลุ่มแพลตฟอร์มแต่งเพลงหลัก, คลังเสียงฟรี **Soundza / SFXMint MCP**, แพลตฟอร์ม **AI DAW แบบ Vibe + Multi-Track** (Suno Studio, Soundverse, Veena, ACE Studio, MusicCreator) และ **Free / Open-Source DAW MCP** (Audionaut, Audacity 4, Ardour, `audio-studio-mcp`)
+- **แต่งเพลงแบบ "Vibe + Multi-Track" (เลียนแบบมนุษย์):** Agent จะถามก่อนเริ่มเสมอว่าอยากทำแบบ **Single-Track (จบไว)** หรือ **Vibe + Multi-Track (แยก Stems/MIDI แก้เฉพาะชิ้น Overdub และมิกซ์/มาสเตอร์แยกแทร็ก)**
+- **ทำงานครบ 3 โหมด:** 1) **Automatic**, 2) **Manual Master Prompt**, และ 3) **Hybrid Assembly** (ประกอบงานจาก Stock Files / Stems ด้วย FFmpeg หรือ Free DAW MCP จนได้มาสเตอร์ `-14 LUFS`)
+- **ชุด Pro Studio 5 ด้าน + 3 MCP ฟรีอัตโนมัติ:** วัด BPM/Key & Auto Beat-Match, แยก Stems ฟรีในเครื่องด้วย Demucs, คลัง **16 Vibe Recipes**, สร้าง **Release Kit** (`.lrc`/`.srt`/ปก/AI Disclosure), ถอด Reference Blueprint แบบถูกกฎหมาย และสคริปต์ตั้งค่า **3 MCP ฟรี (SFXMint / Soundza / Audionaut)** อัตโนมัติโดยไม่ต้องใช้ API Key หรือบัตรเครดิต
 
 ---
 
-## 📁 โครงสร้างโปรเจกต์ (Project Structure)
+## สถาปัตยกรรมระบบครบวงจร (End-to-End Architecture)
 
-```text
-.
-├── AGENTS.md                                # กฎการทำงานหลัก บทบาท และ Approval Gate
-├── MANUAL.md                                # คู่มือการใช้งานฉบับเต็มและรายละเอียดทักษะ
-├── README.md                                # เอกสารแนะนำโปรเจกต์ (ไฟล์นี้)
-├── .gitignore                               # กฎการละเว้นไฟล์ Secrets, ไฟล์เสียงขนาดใหญ่ และไฟล์ชั่วคราว
-├── .agents/
-│   └── skills/
-│       ├── suno-mcp-setup/SKILL.md          # ตั้งค่า Suno MCP (Desktop / agy CLI / mcp-remote)
-│       ├── thai-intl-lyricist/SKILL.md      # กฎแต่งเนื้อเพลง วางสัมผัส และใส่ Metatags
-│       ├── suno-studio-producer/SKILL.md    # สูตร Style Prompt <=200 ตัวอักษร และการใช้ Extend/Cover
-│       ├── creative-brainstorming/SKILL.md  # แตกไอเดียและวางคอนเซปต์เพลง 3 มุมมอง
-│       ├── music-lyrics-to-song/SKILL.md    # แปลงบทกวีหรือข้อความดิบเป็นโครงสร้างเพลง
-│       └── audio-sound-sfx/SKILL.md         # ออกแบบบรรยากาศเสียงและซาวด์เอฟเฟกต์
-└── tracks/
-    └── _TEMPLATE.md                         # แม่แบบสำหรับบันทึกข้อมูลและเวอร์ชันของแต่ละเพลง
+```mermaid
+flowchart TD
+    User["User Vibe Prompt / Reference Audio<br/>(หรือเลือกจาก 16 Vibe Recipes)"] --> TrackChoice{"Single-Track หรือ<br/>Vibe + Multi-Track?"}
+    TrackChoice -- "Single-Track" --> ModeSwitch{"เลือกโหมดการทำงาน"}
+    TrackChoice -- "Vibe + Multi-Track" --> MTFlow["4-Stage Multi-Track Plan<br/>Ideation -> Stem Split -> Overdub/MIDI -> Mix"]
+    MTFlow --> ModeSwitch
+
+    ModeSwitch -- "Mode 1: Automatic" --> M1["<b>Mode 1: Automatic</b><br/>3 MCP ฟรี / Suno / ElevenLabs<br/>Stable Audio / Lyria / MiniMax / MusicGen"]
+    ModeSwitch -- "Mode 2: Manual Prompt" --> M2["<b>Mode 2: Manual Master Prompt</b><br/>สร้าง Master Prompt เฉพาะทุกแพลตฟอร์ม<br/>ส่งออกไฟล์สะอาดลง ./output/"]
+    ModeSwitch -- "Mode 3: Hybrid Assembly" --> M3["<b>Mode 3: Hybrid Assembly</b><br/>FFprobe + BPM Beat-Match + Demucs Stems<br/>Crossfade / Pan / Ducking / -14 LUFS"]
+
+    M2 --> DropStocks["วางไฟล์ดิบ/Stems ลง stocks/"]
+    DropStocks --> M3
+    M1 --> Release["Release & Distribution Kit<br/>exports/ (WAV+MP3) + .lrc/.srt + Cover Prompts"]
+    M3 --> Release
 ```
 
 ---
 
-## 🚀 วิธีเริ่มต้นใช้งาน (Quick Start)
+## เปรียบเทียบ 3 โหมดการทำงาน (Mode Comparison)
 
-### 1. ตั้งค่า Suno MCP (`https://api.suno.com/mcp`)
-
-เลือกเพิ่มการตั้งค่าตามโปรแกรมที่ใช้งาน:
-
-**สำหรับ Antigravity Desktop** (`~/.gemini/antigravity/mcp_config.json`):
-```json
-{
-  "mcpServers": {
-    "suno": {
-      "serverUrl": "https://api.suno.com/mcp"
-    }
-  }
-}
-```
-
-**สำหรับ `agy` CLI** (`~/.gemini/settings.json`):
-```json
-{
-  "mcpServers": {
-    "suno": {
-      "httpUrl": "https://api.suno.com/mcp"
-    }
-  }
-}
-```
-
-> **หมายเหตุกรณีติดปัญหา OAuth:** หากหน้าต่างล็อกอินไม่ทำงาน ให้เปลี่ยนไปใช้ `npx -y mcp-remote https://api.suno.com/mcp` ผ่าน key `"command"` และ `"args"` (ดูวิธีเต็มใน `.agents/skills/suno-mcp-setup/SKILL.md`)
-
-### 2. ล็อกอินและเริ่มสั่งงาน
-
-1. Restart โปรแกรมหรือเปิด Terminal ใหม่ แล้วทำการล็อกอินบัญชี Suno ผ่านหน้าต่าง OAuth ที่เด้งขึ้นมา
-2. พิมพ์คำสั่งเริ่มต้นเพื่อแต่งเพลง เช่น:
-   - *"ช่วยแต่งเพลง T-Pop สดใส เกี่ยวกับการแอบชอบคนในออฟฟิศ"*
-   - *"เอาข้อความนี้ไปแต่งเป็นเพลง Lo-fi ฟังตอนฝนตก"*
-   - *"ช่วย Extend เพิ่มท่อน Bridge และจบเพลงให้ซึ้งขึ้นจาก Track ID เดิม"*
+| โหมดการทำงาน | ต้องใช้ API Key / MCP หรือไม่ | เหมาะสำหรับ | ผลลัพธ์ที่ได้รับ |
+| :--- | :--- | :--- | :--- |
+| **Mode 1: Automatic** | เชื่อมต่ออย่างน้อย 1 ช่องทาง *(มี 3 MCP ฟรีที่ไม่ต้องใช้ Key)* | ต้องการให้ Agent แต่ง สั่งสร้างเพลง ดึง SFX หรือคุม DAW จบในแชทเดียว | ไฟล์เพลง/SFX จริง + Track ID + บันทึกเวอร์ชันใน `tracks/` |
+| **Mode 2: Manual Master Prompt** | **ไม่ต้องใช้** (ทำงานได้ทันที 100%) | อยากนำ Prompt ไปสร้างเองบนแพลตฟอร์มเว็บ (Suno, Udio, Google Flow, Soundraw, AIVA, Riffusion ฯลฯ) | ชุด Master Prompt เฉพาะแพลตฟอร์มในแชท + ไฟล์สะอาดใน `./output/` |
+| **Mode 3: Hybrid Assembly** | **ไม่ต้องใช้ Key** (ใช้ FFmpeg บนเครื่องฟรี) | มีไฟล์ดิบ/Stems จากหลายแพลตฟอร์ม อยากให้ Agent Beat-Match ตัดต่อ มิกซ์ และมาสเตอร์ | ไฟล์มาสเตอร์ `.wav` (48kHz 24-bit) + `.mp3` (320kbps) ใน `exports/` + รายงาน LUFS ใน `./output/` |
 
 ---
 
-## 📚 เอกสารเพิ่มเติม
+## แพลตฟอร์มที่รองรับทั้งหมด (29+ แพลตฟอร์ม 7 กลุ่ม)
 
-- อ่านรายละเอียดการคัดเลือกทักษะเสริมจาก [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) และขั้นตอนการทำงานทั้งหมดได้ที่ **`MANUAL.md`**
+| กลุ่มแพลตฟอร์ม | แพลตฟอร์มที่รองรับ | ช่องทางเชื่อมต่อหลัก | โหมดที่รองรับ |
+| :--- | :--- | :--- | :--- |
+| **1. All-in-One (มีเสียงร้อง + เนื้อเพลง)** | Suno, ElevenLabs Music, MiniMax Music, Mureka, Sonauto, Udio, Riffusion | Suno MCP (OAuth), ElevenLabs MCP/API, MiniMax `mmx` CLI, REST API, Web Studio | Mode 1, 2, 3 *(Udio/Riffusion: Mode 2, 3)* |
+| **2. Creative Vibe & Multi-Media** | Google Flow Music (Lyria), MusicGPT, Tunee, Freebeat, Boomy | Gemini API / OAuth, REST API, Web Studio | Mode 1, 2, 3 *(Tunee/Freebeat/Boomy: Mode 2, 3)* |
+| **3. Instrumental, Film & BGM** | Stable Audio, Soundraw, AIVA (MIDI), Beatoven.ai, Mubert, Loudly & Soundful | Stability API / Open-Weight Local, REST API, Web Studio | Mode 1, 2, 3 *(Soundraw/AIVA/Loudly: Mode 2, 3)* |
+| **4. Dev & Open-Source** | Meta MusicGen (AudioCraft), Google Lyria (Gemini API / Vertex AI) | Local Python, Hugging Face MCP, `google-genai` SDK | Mode 1, 2, 3 |
+| **5. SFX, Ambience & Loops** | Soundza, SFXMint (CC0 Public Domain) | Soundza MCP (Free OAuth), SFXMint Keyless MCP / REST API | Mode 1, 3 |
+| **6. AI DAW (Vibe + Multi-Track)** | Suno Studio (16-track), Soundverse AI Studio (Agent One), Veena Studio, ACE Studio (+ ACE Bridge), MusicCreator AI DAW | Web AI DAW / ACE Bridge Plugin / MCP | Mode 1, 2, 3 |
+| **7. Free / Open-Source DAW MCP** | Audionaut (`audionaut-mcp`), Audacity 4 (`Audacity4-MCP`), Ardour (`ardour-mcp` via OSC), `audio-studio-mcp` (Local Stable Audio) | Local Free MCP (`npx` / `uvx` — ตั้งค่าผ่าน `scripts/daw_mcp_setup.py`) | Mode 1, 3 |
+
+---
+
+## ข้อกำหนดระบบ (Prerequisites)
+
+| เครื่องมือ | สถานะ | ใช้สำหรับ |
+| :--- | :--- | :--- |
+| **Python 3.10+** | จำเป็น | รันเครื่องมือใน `scripts/` และโมดูล Guardrails ใน `harness/` |
+| **FFmpeg & FFprobe** | จำเป็นสำหรับ Mode 3 | Inspect ไฟล์ดิบ, Beat-Match, Crossfade, Stem Mix, Ducking และ `-14 LUFS` Master |
+| **Node.js (`npx`) & `uvx`** | แนะนำ | รัน MCP ฟรี (`audionaut-mcp`, `mcp-remote`, `elevenlabs-mcp`, `ardour-mcp`) |
+| **`demucs` / `librosa`** *(ทางเลือก)* | ไม่บังคับ | แยก 4–6 Stems ฟรีในเครื่อง (`pip install demucs`) และตรวจ Musical Key (`pip install librosa`) |
+
+---
+
+## เริ่มต้นใช้งานด่วน (Quick Start ใน 60 วินาที)
+
+### ขั้นตอนที่ 1: ตรวจความพร้อม & ตั้งค่า 3 MCP ฟรีอัตโนมัติ (ไม่ใช้ API Key / บัตรเครดิต)
+```bash
+# ตรวจสถานะเครื่อง + เช็กว่าขาด MCP ฟรีตัวไหน (SFXMint / Soundza / Audionaut)
+python scripts/platform_router.py status
+python scripts/bootstrap_free_mcps.py check --client all
+
+# พรีวิวการผสาน 3 MCP ฟรี (Dry-Run ไม่ทับของเดิม) และบันทึกจริงพร้อมสำรอง .bak
+python scripts/bootstrap_free_mcps.py install --client antigravity
+python scripts/bootstrap_free_mcps.py install --client antigravity --apply
+```
+
+### ขั้นตอนที่ 2: ตัวอย่างคำสั่ง Vibe Coding ที่สั่ง Agent ได้ทันที
+
+| เป้าหมาย | ตัวอย่างคำสั่งภาษาธรรมชาติ |
+| :--- | :--- |
+| **เริ่มไวจาก 16 Vibe Recipes** | *"ขอดู Vibe Recipes ทั้งหมด แล้วใช้สูตร `thai-indie-rain-88` แต่งเพลงเรื่องรอรถไฟฟ้าคืนฝนตก"* |
+| **Mode 1: สร้างเพลงอัตโนมัติ** | *"Mode 1: แต่งเพลง Synthwave ผสม Thai Indie 108 BPM ร้องไทย ใช้ Suno หรือ ElevenLabs"* |
+| **Mode 2: Master Prompt ทุกค่าย** | *"Mode 2: ทำ Master Prompt เพลงหมอลำผสม UK Garage สำหรับ Suno, Udio และ Google Flow Music"* |
+| **Vibe + Multi-Track (เลียนแบบมนุษย์)** | *"แต่งเพลง Neo-Soul แบบ Multi-Track แยก Stems ด้วย Demucs/Audionaut แล้วมิกซ์แยกแทร็ก"* |
+| **ตั้งค่า DAW ฟรีผ่าน MCP** | *"ช่วยตั้งค่า Audionaut + Ardour OSC MCP บน Windows สำหรับ Antigravity Desktop"* |
+| **Mode 3: ประกอบ + Beat-Match** | *"Mode 3: ตรวจไฟล์ใน `stocks/midnight-drive/` ปรับ BPM ให้ตรง 120 แล้วต่อ Crossfade + มาสเตอร์ -14 LUFS"* |
+| **สร้างชุดพร้อมปล่อยเพลง** | *"สร้าง Release Kit (`.lrc`, `.srt`, Cover Art Prompts 3 สัดส่วน, AI Disclosure) จากไฟล์มาสเตอร์นี้"* |
+
+---
+
+## โครงสร้างโปรเจกต์ (Project Structure)
+
+| โฟลเดอร์ / ไฟล์ | บทบาทหน้าที่ |
+| :--- | :--- |
+| `AGENTS.md` | กฎหลัก 3 โหมด, Multi-Track Intake, 12-Skill Matrix, Approval Gate และมาตรฐาน HarnessMaster 8 Pillars |
+| `README.md` | ภาพรวมโปรเจกต์ สถาปัตยกรรม และ Quick Start (ไฟล์นี้) |
+| `MANUAL.md` | คู่มือการใช้งานฉบับสมบูรณ์ทุกโหมด การตั้งค่าทุกแพลตฟอร์ม และรายงานทักษะจาก `C:\ai_skills` |
+| `.env.example` | แม่แบบตัวแปร API Key และ Ardour OSC (คัดลอกเป็น `.env` เฉพาะเมื่อใช้งาน) |
+| `.gitignore` | ป้องกัน Secret/Key, `.bak`, ไฟล์เสียงขนาดใหญ่, ไฟล์ DAW Cache, โมเดล AI และ Python venv |
+| `config/platforms_registry.json` | ฐานข้อมูลกลางของ **29+ แพลตฟอร์มทั้ง 7 กลุ่ม** (ขีดจำกัดตัวอักษร, สิทธิ์, โหมด และช่องทางเชื่อมต่อ) |
+| `config/mcp_templates/` | แม่แบบ MCP พร้อมใช้ (`antigravity_desktop_mcp.json`, `agy_cli_settings.json`, `free_3mcp_starter.json`, `free_daw_mcp_bundle.json`) |
+| `presets/vibe_recipes.json` | คลัง **16 Vibe Recipes** สำเร็จรูปพร้อม Style Prompt, BPM, Key และ Mode 3 Polish Preset |
+| `.agents/skills/` | คลัง **12 Modular Skills** ครอบคลุมตั้งแต่ Brainstorming, Multi-Track, Free DAW MCP ถึง Release Kit |
+| `harness/` | 5 โมดูล Guardrails (`mermaid_guardian`, `document_exporter`, `cache`, `grounding_oracle`, `test_guardian`) |
+| `scripts/` | 9 เครื่องมือ Python พร้อมรัน (`bootstrap_free_mcps`, `platform_router`, `daw_mcp_setup`, `api_connectors`, `audio_assembler`, `audio_analyzer`, `stem_splitter`, `preset_manager`, `release_kit`) |
+| `stocks/` | โฟลเดอร์วางไฟล์เสียงดิบและ Stems ของ Mode 3 (**Read-Only** — Agent จะไม่แก้ไขหรือลบต้นฉบับ) |
+| `tracks/` | บันทึกโปรเจกต์เพลง เนื้อร้อง Stem Cue Sheet และประวัติเวอร์ชัน (อ้างอิง `tracks/_TEMPLATE.md`) |
+| `exports/` | ไฟล์เพลงมาสเตอร์ที่ผลิตเสร็จแล้ว (`.wav` 48kHz/24-bit + `.mp3` 320kbps) |
+| `output/` | รายงาน Markdown สะอาด UTF-8 (Master Prompt Packs, Assembly Reports, Reference Blueprints, Release Kits) |
+
+---
+
+## มาตรฐานความปลอดภัยและคุณภาพ (Built-in Guardrails)
+
+- **Approval Gate & FinOps Cap:** ขอยืนยันก่อนทุกคำสั่งที่เสียเครดิต และป้องกันการส่งคำขอซ้ำโดยไม่ได้ตั้งใจ
+- **Copyright & Impersonation Guard:** ห้ามใส่ชื่อศิลปินจริงลงใน Prompt ห้ามโคลนเสียงโดยไม่ได้รับอนุญาต และแจ้งเงื่อนไขลิขสิทธิ์แต่ละแพลตฟอร์มตามจริงโดยไม่การันตี 100%
+- **Read-Only Stocks & Non-Destructive Config:** ปกป้องไฟล์ดิบใน `stocks/` และสำรองไฟล์ `.bak` ทุกครั้งก่อนผสาน MCP Config
+- **Verified Evidence Only (Iron Law):** รายงานเฉพาะ Track ID, URL, BPM, ความยาว และค่า LUFS ที่วัดได้จริงจากเครื่องมือและ `ffprobe`
+
+---
+
+## คู่มือฉบับเต็ม
+
+อ่านคู่มือทีละขั้นตอน ตัวอย่าง JSON Assembly Plan แบบ Beat-Match + Stem Mixer, วิธีเปิด OSC บน Ardour, ตาราง 16 Vibe Recipes, รายงานคัดเลือกทักษะจาก `C:\ai_skills` และวิธีแก้ปัญหาทั้งหมดได้ที่ **[MANUAL.md](MANUAL.md)**

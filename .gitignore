@@ -1,8 +1,8 @@
-# ==========================================
-# AI Music Producer & Suno MCP Agent Harness
-# ==========================================
+# ==============================================================================
+# Vibe Music Producer — Universal Multi-Platform AI Music Agent Harness
+# ==============================================================================
 
-# 1. Secrets, Environment Variables & Local MCP Configs
+# 1. Secrets, Environment Variables, Credentials & Local MCP Configs
 .env
 .env.*
 !.env.example
@@ -10,40 +10,91 @@
 *.key
 *secret*
 *token*
+credentials.json
 mcp_config.json
+.mcp.json
+claude_desktop_config.json
 settings.json
+*.bak
 
-# 2. Large Audio, Video & Exported Media Files
-# (Keep track metadata in tracks/*.md, ignore heavy binary exports)
+# 2. Large Audio, Video, MIDI & Exported Production Media
+# (Keep track blueprints in tracks/*.md & clean Markdown reports in output/*.md)
 *.mp3
 *.wav
 *.flac
 *.aac
 *.ogg
+*.opus
 *.m4a
+*.wma
+*.aif
+*.aiff
+*.mid
+*.midi
 *.mp4
 *.mov
 *.webm
-exports/
+exports/*
+!exports/.gitkeep
 audio_exports/
 renders/
+stocks/*
+!stocks/README.md
+!stocks/.gitkeep
 
-# 3. Temporary Files & Unfinished Drafts
+# 3. Free/Open-Source DAW Project Caches & Stem Separation Outputs
+# (Audacity 4, Ardour, Audionaut & Meta Demucs local outputs)
+*.aup3
+*.aup3-wal
+*.aup3-shm
+*.ardour.bak
+*.peak
+interchange/
+peaks/
+dead/
+separated/
+htdemucs/
+htdemucs_6s/
+
+# 4. Local AI Model Weights & ML Caches (Demucs / MusicGen / Stable Audio Open)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+.hf_cache/
+huggingface_cache/
+
+# 5. Cache, SQLite DBs, Python Environments & Temporary Files
+cache/*
+!cache/.gitkeep
+*.db
+*.db-wal
+*.db-shm
 temp/
 tmp/
 .cache/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
 tracks/*-draft.md
 !tracks/_TEMPLATE.md
 
-# 4. Node.js & npx / mcp-remote Cache & Logs
+# 6. Node.js, npx & mcp-remote Cache & Logs
 node_modules/
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 .mcp-remote/
 
-# 5. Operating System & IDE Files
+# 7. Operating System & IDE Files
 .DS_Store
 .DS_Store?
 ._*

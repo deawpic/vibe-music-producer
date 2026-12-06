@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "sfxmint": {
+      "serverUrl": "https://sfxmint.com/mcp"
+    },
+    "soundza": {
+      "serverUrl": "https://mcp.soundza.com/mcp/oauth"
+    },
+    "audionaut": {
+      "command": "npx",
+      "args": ["-y", "audionaut-mcp"]
+    }
+  }
+}

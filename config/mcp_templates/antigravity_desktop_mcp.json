@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "suno": {
+      "serverUrl": "https://api.suno.com/mcp"
+    },
+    "soundza": {
+      "serverUrl": "https://mcp.soundza.com/mcp/oauth"
+    },
+    "sfxmint": {
+      "serverUrl": "https://sfxmint.com/mcp"
+    },
+    "elevenlabs": {
+      "command": "uvx",
+      "args": ["elevenlabs-mcp"],
+      "env": {
+        "ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}"
+      }
+    },
+    "huggingface": {
+      "serverUrl": "https://huggingface.co/mcp"
+    }
+  }
+}
