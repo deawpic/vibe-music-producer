@@ -36,6 +36,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
 from harness.grounding_oracle import MusicGroundingOracle
+from scripts import colab_gdrive_worker
 
 
 def load_env_value(key: str) -> str:
@@ -258,6 +259,57 @@ def cmd_musicgen_local(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_colab_musicgen(args: argparse.Namespace) -> int:
+    """Offloads Meta MusicGen (e.g. musicgen-large) to Google Colab GPU via Google Drive Folder Sync."""
+    check = MusicGroundingOracle.validate_style_prompt(args.prompt, max_chars=400)
+    if not check["passed"]:
+        raise ValueError(f"Prompt rejected by Guardrails: {'; '.join(check['issues'])}")
+
+    out_path = Path(args.out).resolve()
+    res = colab_gdrive_worker.submit_and_collect(
+        task="musicgen",
+        input_paths=[],
+        output_dir=out_path.parent,
+        params={
+            "prompt": args.prompt,
+            "model": args.model,
+            "duration": args.duration,
+            "output_filename": out_path.name,
+        },
+        confirm_compute=args.confirm_compute,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    if res.get("status") == "fallback":
+        return colab_gdrive_worker.EXIT_FALLBACK
+    return 0 if res.get("status") == "success" else 1
+
+
+def cmd_colab_stable_audio(args: argparse.Namespace) -> int:
+    """Offloads Stable Audio Open 1.0 to Google Colab GPU via Google Drive Folder Sync."""
+    check = MusicGroundingOracle.validate_style_prompt(args.prompt, max_chars=500)
+    if not check["passed"]:
+        raise ValueError(f"Prompt rejected by Guardrails: {'; '.join(check['issues'])}")
+
+    out_path = Path(args.out).resolve()
+    res = colab_gdrive_worker.submit_and_collect(
+        task="stable_audio",
+        input_paths=[],
+        output_dir=out_path.parent,
+        params={
+            "prompt": args.prompt,
+            "negative_prompt": args.negative_prompt,
+            "duration": args.duration,
+            "steps": args.steps,
+            "output_filename": out_path.name,
+        },
+        confirm_compute=args.confirm_compute,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    if res.get("status") == "fallback":
+        return colab_gdrive_worker.EXIT_FALLBACK
+    return 0 if res.get("status") == "success" else 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Mode 1 Multi-Platform Music & SFX Connectors")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -302,6 +354,21 @@ def main() -> int:
     p_mg.add_argument("--duration", type=int, default=15)
     p_mg.add_argument("--out", required=True)
 
+    p_cmg = sub.add_parser("colab-musicgen", help="Generate via Meta MusicGen on Colab GPU (Google Drive Sync)")
+    p_cmg.add_argument("--prompt", required=True)
+    p_cmg.add_argument("--model", default="facebook/musicgen-large")
+    p_cmg.add_argument("--duration", type=int, default=20)
+    p_cmg.add_argument("--out", required=True, help="Output WAV path under tracks/ or exports/ (never stocks/)")
+    p_cmg.add_argument("--confirm-compute", action="store_true", help="Confirm Colab Compute Units for duration > 30s")
+
+    p_csa = sub.add_parser("colab-stable-audio", help="Generate via Stable Audio Open 1.0 on Colab GPU (Google Drive Sync)")
+    p_csa.add_argument("--prompt", required=True)
+    p_csa.add_argument("--negative-prompt", default="low quality, distorted, muddy")
+    p_csa.add_argument("--duration", type=float, default=30.0)
+    p_csa.add_argument("--steps", type=int, default=100)
+    p_csa.add_argument("--out", required=True, help="Output WAV path under tracks/ or exports/ (never stocks/)")
+    p_csa.add_argument("--confirm-compute", action="store_true", help="Confirm Colab Compute Units for duration > 30s")
+
     args = parser.parse_args()
     handlers = {
         "elevenlabs": cmd_elevenlabs,
@@ -310,6 +377,8 @@ def main() -> int:
         "sfxmint-search": cmd_sfxmint_search,
         "sfxmint-download": cmd_sfxmint_download,
         "musicgen-local": cmd_musicgen_local,
+        "colab-musicgen": cmd_colab_musicgen,
+        "colab-stable-audio": cmd_colab_stable_audio,
     }
     return handlers[args.command](args)
 

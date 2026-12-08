@@ -6,7 +6,7 @@ Agent Harness ระดับโปรดักชันที่เปลี่
 - **ไม่จำกัดแค่ Suno (รองรับ 29+ แพลตฟอร์มทั้ง 7 กลุ่ม):** ครอบคลุม 4 กลุ่มแพลตฟอร์มแต่งเพลงหลัก, คลังเสียงฟรี **Soundza / SFXMint MCP**, แพลตฟอร์ม **AI DAW แบบ Vibe + Multi-Track** (Suno Studio, Soundverse, Veena, ACE Studio, MusicCreator) และ **Free / Open-Source DAW MCP** (Audionaut, Audacity 4, Ardour, `audio-studio-mcp`)
 - **ถามความต้องการก่อนเริ่มเสมอ (Proactive Intake):** Agent จะถามก่อนเริ่มเสมอว่า **(1) ต้องการให้แต่งเนื้อเพลงให้หรือไม่** (แต่งให้ใหม่ / แปลงจากร้อยแก้ว / ใช้เนื้อของผู้ใช้ / ดนตรีบรรเลงล้วน) และ **(2) ต้องการแต่งแบบ `Single-Track` (จบไว) หรือ `Vibe + Multi-Track` (เลียนแบบมนุษย์ — แยก Stems/MIDI แก้เฉพาะชิ้น Overdub และมิกซ์/มาสเตอร์แยกแทร็ก)**
 - **ทำงานครบ 3 โหมด:** 1) **Automatic**, 2) **Manual Master Prompt**, และ 3) **Hybrid Assembly** (ประกอบงานจาก Stock Files / Stems ด้วย FFmpeg หรือ Free DAW MCP จนได้มาสเตอร์ `-14 LUFS`)
-- **ชุด Pro Studio 5 ด้าน + 3 MCP ฟรีอัตโนมัติ:** วัด BPM/Key & Auto Beat-Match, แยก Stems ฟรีในเครื่องด้วย Demucs, คลัง **16 Vibe Recipes**, สร้าง **Release Kit** (`.lrc`/`.srt`/ปก/AI Disclosure), ถอด Reference Blueprint แบบถูกกฎหมาย และสคริปต์ตั้งค่า **3 MCP ฟรี (SFXMint / Soundza / Audionaut)** อัตโนมัติโดยไม่ต้องใช้ API Key หรือบัตรเครดิต
+- **ชุด Pro Studio 5 ด้าน + 3 MCP ฟรีอัตโนมัติ + Google Colab GPU Offload:** วัด BPM/Key & Auto Beat-Match, แยก Stems ด้วย Demucs (Local หรือส่งขึ้น **Colab GPU** เร็วขึ้น 10–30 เท่าผ่าน **Google Drive Folder Sync**), แปลงเสียงเป็น MIDI (`Basic Pitch`), AI Mastering (`Matchering`), รัน `MusicGen-Large` / `Stable Audio Open`, คลัง **16 Vibe Recipes**, สร้าง **Release Kit** และสคริปต์ตั้งค่า **3 MCP ฟรี (SFXMint / Soundza / Audionaut)** อัตโนมัติโดยไม่ต้องใช้ API Key หรือบัตรเครดิต
 
 ---
 
@@ -49,7 +49,7 @@ flowchart TD
 | **1. All-in-One (มีเสียงร้อง + เนื้อเพลง)** | Suno, ElevenLabs Music, MiniMax Music, Mureka, Sonauto, Udio, Riffusion | Suno MCP (OAuth), ElevenLabs MCP/API, MiniMax `mmx` CLI, REST API, Web Studio | Mode 1, 2, 3 *(Udio/Riffusion: Mode 2, 3)* |
 | **2. Creative Vibe & Multi-Media** | Google Flow Music (Lyria), MusicGPT, Tunee, Freebeat, Boomy | Gemini API / OAuth, REST API, Web Studio | Mode 1, 2, 3 *(Tunee/Freebeat/Boomy: Mode 2, 3)* |
 | **3. Instrumental, Film & BGM** | Stable Audio, Soundraw, AIVA (MIDI), Beatoven.ai, Mubert, Loudly & Soundful | Stability API / Open-Weight Local, REST API, Web Studio | Mode 1, 2, 3 *(Soundraw/AIVA/Loudly: Mode 2, 3)* |
-| **4. Dev & Open-Source** | Meta MusicGen (AudioCraft), Google Lyria (Gemini API / Vertex AI) | Local Python, Hugging Face MCP, `google-genai` SDK | Mode 1, 2, 3 |
+| **4. Dev & Open-Source** | Meta MusicGen (AudioCraft), Google Lyria (Gemini API / Vertex AI), **Google Colab GPU Offload (GDrive Sync)** | Local Python, Hugging Face MCP, `google-genai` SDK, **Watch-Folder RPC (T4/L4/A100)** | Mode 1, 2, 3 |
 | **5. SFX, Ambience & Loops** | Soundza, SFXMint (CC0 Public Domain) | Soundza MCP (Free OAuth), SFXMint Keyless MCP / REST API | Mode 1, 3 |
 | **6. AI DAW (Vibe + Multi-Track)** | Suno Studio (16-track), Soundverse AI Studio (Agent One), Veena Studio, ACE Studio (+ ACE Bridge), MusicCreator AI DAW | Web AI DAW / ACE Bridge Plugin / MCP | Mode 1, 2, 3 |
 | **7. Free / Open-Source DAW MCP** | Audionaut (`audionaut-mcp`), Audacity 4 (`Audacity4-MCP`), Ardour (`ardour-mcp` via OSC), `audio-studio-mcp` (Local Stable Audio) | Local Free MCP (`npx` / `uvx` — ตั้งค่าผ่าน `scripts/daw_mcp_setup.py`) | Mode 1, 3 |
@@ -64,6 +64,10 @@ flowchart TD
 | **FFmpeg & FFprobe** | จำเป็นสำหรับ Mode 3 | Inspect ไฟล์ดิบ, Beat-Match, Crossfade, Stem Mix, Ducking และ `-14 LUFS` Master |
 | **Node.js (`npx`) & `uvx`** | แนะนำ | รัน MCP ฟรี (`audionaut-mcp`, `mcp-remote`, `elevenlabs-mcp`, `ardour-mcp`) |
 | **`demucs` / `librosa`** *(ทางเลือก)* | ไม่บังคับ | แยก 4–6 Stems ฟรีในเครื่อง (`pip install demucs`) และตรวจ Musical Key (`pip install librosa`) |
+| **Google Drive for Desktop** *(แนะนำสำหรับ Colab)* | ไม่บังคับ | ซิงก์โฟลเดอร์งานอัตโนมัติเพื่อส่งงานหนัก (Demucs / MusicGen / MIDI / Matchering) ไปรันบน **Google Colab GPU** อย่างปลอดภัยตาม TOS 100% |
+
+> [!WARNING]
+> **คำเตือนเรื่อง Google Colab TOS:** การเปิด **Remote SSH** บน Colab อนุญาตเฉพาะแพ็กเกจแบบเสียเงิน (**Colab Pro / Pro+ / Google AI Pro / Ultra**) เท่านั้น **ห้ามใช้กับ Colab Free Tier เพราะผิด Terms of Service ของ Google** — แนะนำให้ติดตั้ง **Google Drive for Desktop** และใช้ระบบ **Google Drive Folder Sync** ของโปรเจกต์นี้แทนซึ่งปลอดภัย 100% และไม่ต้องทำ SSH Tunnel
 
 ---
 
@@ -92,6 +96,7 @@ python scripts/bootstrap_free_mcps.py install --client antigravity --apply
 | **ตั้งค่า DAW ฟรีผ่าน MCP** | *"ช่วยตั้งค่า Audionaut + Ardour OSC MCP บน Windows สำหรับ Antigravity Desktop"* |
 | **Mode 3: ประกอบ + Beat-Match** | *"Mode 3: ตรวจไฟล์ใน `stocks/midnight-drive/` ปรับ BPM ให้ตรง 120 แล้วต่อ Crossfade + มาสเตอร์ -14 LUFS"* |
 | **สร้างชุดพร้อมปล่อยเพลง** | *"สร้าง Release Kit (`.lrc`, `.srt`, Cover Art Prompts 3 สัดส่วน, AI Disclosure) จากไฟล์มาสเตอร์นี้"* |
+| **ส่งงาน GPU ขึ้น Google Colab** | *"เช็กสถานะ Colab GPU แล้วส่ง `stocks/demo/song.mp3` ขึ้นไปแยก 6 Stems ด้วย `htdemucs_6s` และแกะโน้ตเปียโนเป็น MIDI"* |
 
 ---
 
@@ -99,7 +104,7 @@ python scripts/bootstrap_free_mcps.py install --client antigravity --apply
 
 | โฟลเดอร์ / ไฟล์ | บทบาทหน้าที่ |
 | :--- | :--- |
-| `AGENTS.md` | กฎหลัก 3 โหมด, Multi-Track Intake, 13-Skill Matrix, Approval Gate และมาตรฐาน HarnessMaster 8 Pillars |
+| `AGENTS.md` | กฎหลัก 3 โหมด, Multi-Track Intake, 14-Skill Matrix, Approval Gate, Colab TOS Guard และ HarnessMaster 8 Pillars |
 | `README.md` | ภาพรวมโปรเจกต์ สถาปัตยกรรม และ Quick Start (ไฟล์นี้) |
 | `MANUAL.md` | คู่มือการใช้งานฉบับสมบูรณ์ทุกโหมด การตั้งค่าทุกแพลตฟอร์ม และรายงานทักษะที่คัดเลือก |
 | `.env.example` | แม่แบบตัวแปร API Key และ Ardour OSC (คัดลอกเป็น `.env` เฉพาะเมื่อใช้งาน) |
@@ -107,9 +112,10 @@ python scripts/bootstrap_free_mcps.py install --client antigravity --apply
 | `config/platforms_registry.json` | ฐานข้อมูลกลางของ **29+ แพลตฟอร์มทั้ง 7 กลุ่ม** (ขีดจำกัดตัวอักษร, สิทธิ์, โหมด และช่องทางเชื่อมต่อ) |
 | `config/mcp_templates/` | แม่แบบ MCP พร้อมใช้ (`antigravity_desktop_mcp.json`, `agy_cli_settings.json`, `free_3mcp_starter.json`, `free_daw_mcp_bundle.json`) |
 | `presets/vibe_recipes.json` | คลัง **16 Vibe Recipes** สำเร็จรูปพร้อม Style Prompt, BPM, Key และ Mode 3 Polish Preset |
-| `.agents/skills/` | คลัง **13 Modular Skills** ครอบคลุมตั้งแต่ Brainstorming, นักแต่งเพลงไทยจากร้อยแก้ว (`thai-prose-songwriter`), Multi-Track, Free DAW MCP ถึง Release Kit |
+| `.agents/skills/` | คลัง **14 Modular Skills** ครอบคลุมตั้งแต่ Brainstorming, นักแต่งเพลงไทยจากร้อยแก้ว (`thai-prose-songwriter`), Multi-Track, Free DAW MCP, **Colab GPU Offload** ถึง Release Kit |
+| `colab/` | Notebook (`Vibe_Producer_GDrive_Worker.ipynb`) และ GPU Daemon (`colab_gdrive_daemon.py`) สำหรับรันบน Google Colab |
 | `harness/` | 5 โมดูล Guardrails (`mermaid_guardian`, `document_exporter`, `cache`, `grounding_oracle`, `test_guardian`) |
-| `scripts/` | 9 เครื่องมือ Python พร้อมรัน (`bootstrap_free_mcps`, `platform_router`, `daw_mcp_setup`, `api_connectors`, `audio_assembler`, `audio_analyzer`, `stem_splitter`, `preset_manager`, `release_kit`) |
+| `scripts/` | 10 เครื่องมือ Python พร้อมรัน (รวม `colab_gdrive_worker.py` สำหรับส่งงาน GPU ผ่าน Google Drive Sync + `--simulate-local`) |
 | `stocks/` | โฟลเดอร์วางไฟล์เสียงดิบและ Stems ของ Mode 3 (**Read-Only** — Agent จะไม่แก้ไขหรือลบต้นฉบับ) |
 | `tracks/` | บันทึกโปรเจกต์เพลง เนื้อร้อง Stem Cue Sheet และประวัติเวอร์ชัน (อ้างอิง `tracks/_TEMPLATE.md`) |
 | `exports/` | ไฟล์เพลงมาสเตอร์ที่ผลิตเสร็จแล้ว (`.wav` 48kHz/24-bit + `.mp3` 320kbps) |
@@ -128,4 +134,4 @@ python scripts/bootstrap_free_mcps.py install --client antigravity --apply
 
 ## คู่มือฉบับเต็ม
 
-อ่านคู่มือทีละขั้นตอน ตัวอย่าง JSON Assembly Plan แบบ Beat-Match + Stem Mixer, วิธีเปิด OSC บน Ardour, ตาราง 16 Vibe Recipes, รายงานทักษะทั้ง 13 โมดูล และวิธีแก้ปัญหาได้ที่ **[MANUAL.md](MANUAL.md)**
+อ่านคู่มือทีละขั้นตอน ตัวอย่าง JSON Assembly Plan แบบ Beat-Match + Stem Mixer, วิธีเปิด OSC บน Ardour, คู่มือส่งงาน GPU ขึ้น Google Colab ผ่าน Google Drive Sync, ตาราง 16 Vibe Recipes, รายงานทักษะทั้ง 14 โมดูล และวิธีแก้ปัญหาได้ที่ **[MANUAL.md](MANUAL.md)**

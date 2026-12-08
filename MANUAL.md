@@ -260,9 +260,53 @@ python scripts/daw_mcp_setup.py generate-config --client claude-code --daws audi
 
 ---
 
-## 7. รายงานการสแกนและคัดเลือกทักษะจากคลัง AI Skills (13 Modular Skills)
+## 6.5 ส่งงานประมวลผล GPU ขึ้น Google Colab ผ่าน Google Drive Folder Sync
 
-จากการสแกนคลังทักษะมาตรฐาน (`antigravity-awesome-skills`, `antigravity-skills`, และ `forensic-ai-skills`) ร่วมกับข้อกำหนดแพลตฟอร์มและหลักการแต่งเพลงไทยมืออาชีพ ได้สังเคราะห์เป็น **13 Modular Skills** ใน `.agents/skills/`:
+สำหรับเครื่อง Local ที่ไม่มีการ์ดจอ (GPU) หรือมี VRAM จำกัด สามารถโยนงาน AI Audio หนักๆ ไปรันบน **Google Colab GPU (T4 / L4 / A100)** ผ่าน **Google Drive Folder Sync (File-Based Watch-Folder Queue)** ได้อย่างปลอดภัยและมีระบบ Auto-Checkpoint ลง Google Drive ทันที
+
+> [!CAUTION]
+> **คำเตือนด้าน Terms of Service (TOS) ของ Google Colab:**
+> - การเปิด **Remote SSH** บน Colab ใช้ได้เฉพาะแพ็กเกจแบบเสียเงิน (**Colab Pro / Pro+ / Google AI Pro / Ultra**) เท่านั้น **ห้ามใช้กับ Colab Free Tier โดยเด็ดขาดเพราะผิด Terms of Service ของ Google**
+> - แนะนำให้ติดตั้ง **Google Drive for Desktop** บนเครื่อง Local เพื่อใช้งานระบบ **Google Drive Folder Sync** ของโปรเจกต์นี้แทน (ปลอดภัยตาม TOS 100% ไม่ต้องเปิดพอร์ตหรือทำ SSH Tunnel)
+
+```mermaid
+flowchart LR
+    L1["Local Agent<br/>colab_gdrive_worker.py"] --> L2{"heartbeat.json<br/>Online?"}
+    L2 -- "Offline / Stale" --> L3["Local CPU Fallback"]
+    L2 -- "Online (GPU)" --> L4["Atomic Stage -> Drive/queue/"]
+    L4 --> L5["Colab Daemon ประมวลผล<br/>Demucs / MusicGen / MIDI / Master"]
+    L5 --> L6["Drive/completed/ -> ซิงก์กลับ + FFprobe Verify"]
+```
+
+### ขั้นตอนติดตั้งและทดสอบ (4 ขั้นตอน)
+1. ติดตั้ง **Google Drive for Desktop** บนเครื่อง Local และล็อกอินบัญชี Google เดียวกับ Colab
+2. ตั้งค่า `.env`: เปิด `COLAB_GDRIVE_ENABLED=true` และกำหนด `COLAB_GDRIVE_BRIDGE_DIR` ให้ชี้ไปยังโฟลเดอร์ `MyDrive/vibe-music-producer-bridge` ที่ Mount บนเครื่อง
+3. อัปโหลด `colab/colab_gdrive_daemon.py` ลง `MyDrive/vibe-music-producer-bridge/daemon/` แล้วเปิด `colab/Vibe_Producer_GDrive_Worker.ipynb` บน Google Colab เลือก Runtime แบบ GPU และกดรัน Cell 1 $\rightarrow$ 2 $\rightarrow$ 3
+4. ตรวจสอบสถานะและจำลองการทำงานบนเครื่อง (ไม่ต้องเปิด Colab):
+   ```bash
+   python scripts/colab_gdrive_worker.py status
+   python scripts/colab_gdrive_worker.py --simulate-local
+   ```
+
+### ตัวอย่างการส่งงาน GPU Offload
+```bash
+# 1) แยก 6 Stems ด้วย Demucs บน Colab GPU (สลับ Local อัตโนมัติถ้า Colab ปิด)
+python scripts/stem_splitter.py split stocks/<slug>/song.mp3 --slug <slug> --model htdemucs_6s --compute auto --confirm-compute
+
+# 2) สร้างเพลงด้วย MusicGen-Large หรือ Stable Audio Open บน Colab GPU (ไม่เสียค่า API)
+python scripts/api_connectors.py colab-musicgen --prompt "Atmospheric synthwave night drive, 108 BPM" --duration 25 --out exports/<slug>/mg.wav
+python scripts/api_connectors.py colab-stable-audio --prompt "Cinematic rain and warm strings bed" --duration 30 --out exports/<slug>/sa.wav
+
+# 3) แปลงไฟล์ Stem เป็น MIDI (Basic Pitch) หรือ AI Mastering เทียบ Reference (Matchering)
+python scripts/colab_gdrive_worker.py run --task midi --input tracks/<slug>/stems/piano.wav --output tracks/<slug>/midi
+python scripts/colab_gdrive_worker.py run --task master --input exports/<slug>/mix.wav --reference stocks/<slug>/ref.wav --output exports/<slug>/ai_master
+```
+
+---
+
+## 7. รายงานการสแกนและคัดเลือกทักษะจากคลัง AI Skills (14 Modular Skills)
+
+จากการสแกนคลังทักษะมาตรฐาน (`antigravity-awesome-skills`, `antigravity-skills`, และ `forensic-ai-skills`) ร่วมกับข้อกำหนดแพลตฟอร์มและหลักการแต่งเพลงไทยมืออาชีพ ได้สังเคราะห์เป็น **14 Modular Skills** ใน `.agents/skills/`:
 
 | # | ทักษะใน Agent (`.agents/skills/`) | แหล่งต้นทางที่คัดเลือก / สังเคราะห์ | สิ่งที่นำมาปรับใช้ใน Agent |
 | :--- | :--- | :--- | :--- |
@@ -279,6 +323,7 @@ python scripts/daw_mcp_setup.py generate-config --client claude-code --daws audi
 | 11 | `free-3mcp-bootstrap` | สังเคราะห์จาก `sfxmint`, `soundza`, `daw_mcp_free.txt` | ตรวจและผสาน **3 MCP ฟรีอัตโนมัติ** (SFXMint / Soundza / Audionaut) โดยไม่ทับของเดิมและสำรอง `.bak` |
 | 12 | `studio-pro-toolkit` | สังเคราะห์จาก `pro-motion`, `media-use` + Local FFmpeg/Demucs | คู่มือ 5 เครื่องมือ Pro: BPM/Key Beat-Match, Demucs Stems, 16 Vibe Recipes, Release Kit และ Reference Blueprint |
 | 13 | `thai-prose-songwriter` | Custom Thai Songwriting Standard (Prose-to-Lyrics) | แปลงข้อความร้อยแก้วเป็นเนื้อเพลงไทย (กลอนเพลง/กลอนสุภาพ 6–9 พยางค์) รักษา Core Meaning ครบ 100% พร้อม 4-Step Workflow และตารางตรวจความครบถ้วนท้ายเพลง |
+| 14 | `colab-gdrive-offload` | Google Drive Folder-Sync GPU Offload Spec | ส่งงาน Demucs 6-Stems, MusicGen-Large, Stable Audio Open, Basic Pitch MIDI และ Matchering ไปรันบน Colab GPU พร้อมคำเตือน TOS และ Google Drive for Desktop |
 
 ---
 
@@ -300,6 +345,9 @@ python scripts/daw_mcp_setup.py generate-config --client claude-code --daws audi
 | `scripts/stem_splitter.py` | Local Stems Engine | แยก 4–6 Stems ฟรีในเครื่องด้วย Meta Demucs + สร้าง Mode 3 Starter Plan |
 | `scripts/preset_manager.py` | Preset Engine | เรียกใช้คลัง 16 Vibe Recipes จาก `presets/vibe_recipes.json` |
 | `scripts/release_kit.py` | Release Engine | สร้าง `.lrc`, `.srt`, Cover Art Prompts 3 สัดส่วน และ `release_manifest.json` ลง `./output/` |
+| `scripts/colab_gdrive_worker.py` | Colab GPU RPC Client | ตรวจ `heartbeat.json`, ส่งงาน Atomic เข้า Google Drive `queue/`, ตรวจ `ffprobe` และรองรับ `--simulate-local` |
+| `colab/colab_gdrive_daemon.py` | Colab GPU Daemon | สคริปต์ฝั่ง Colab อัปเดต `heartbeat.json` ทุก 15s และรัน Demucs / MusicGen / Stable Audio / Basic Pitch / Matchering |
+| `colab/Vibe_Producer_GDrive_Worker.ipynb` | Colab Notebook | Notebook พร้อมรันบน Google Colab GPU สำหรับ Mount Google Drive ติดตั้งไลบรารีและสตาร์ท Daemon |
 
 ---
 
@@ -310,7 +358,8 @@ python scripts/daw_mcp_setup.py generate-config --client claude-code --daws audi
 | **หน้าต่างล็อกอิน OAuth ของ Suno หรือ Soundza ไม่เด้ง** | Client ไม่รองรับ Streamable HTTP OAuth โดยตรง | รัน `bootstrap_free_mcps.py install --use-mcp-remote --apply` หรือสลับไปใช้ `npx -y mcp-remote <endpoint>` แล้ว Restart โปรแกรม |
 | **กลัวสคริปต์ตั้งค่า 3 MCP ฟรีจะลบ MCP เดิมทิ้ง** | กังวลเรื่องการเขียนทับไฟล์ Config | `bootstrap_free_mcps.py` ผสานเฉพาะตัวที่ขาดแบบ **Non-Destructive** และสร้างไฟล์สำรอง `*.bak` อัตโนมัติก่อนบันทึกทุกครั้ง (พรีวิวแบบ Dry-Run ได้ก่อนเสมอ) |
 | **ผสมคลิปจากหลายแพลตฟอร์มแล้วจังหวะไม่ลงห้องกัน** | BPM ต้นทางของแต่ละไฟล์ไม่เท่ากัน | รัน `audio_analyzer.py analyze` หา BPM จริง แล้วใส่ `"source_bpm"` และ `"target_bpm"` (และ `"pitch_semitones"` หากต่างคีย์) ในแผน `audio_assembler.py` |
-| **แยก Stems ด้วย `stem_splitter.py` แจ้งว่าไม่พบ `demucs`** | ยังไม่ได้ติดตั้ง Demucs ใน Python environment | รัน `pip install demucs` (มี GPU CUDA/MPS จะเร็วมาก) หรือใช้ **Audionaut MCP** ซึ่งรองรับ Local Stem Separation ในตัว |
+| **แยก Stems ด้วย `stem_splitter.py` แจ้งว่าไม่พบ `demucs`** | ยังไม่ได้ติดตั้ง Demucs ใน Python environment | รัน `pip install demucs` หรือส่งงานขึ้น **Google Colab GPU** ผ่าน `colab/Vibe_Producer_GDrive_Worker.ipynb` (ต้องติดตั้ง Google Drive for Desktop) หรือใช้ **Audionaut MCP** |
+| **Colab GPU Worker แจ้ง `heartbeat is stale` หรือหลุดกลางคัน** | Colab Idle Timeout หรือ Compute Unit หมด | ไฟล์ก่อนหน้าถูก Auto-Checkpoint บน Google Drive แล้ว กดรัน Cell 3 ใน Notebook ใหม่ หรือสลับกลับมารัน Local ด้วย `--compute local` |
 | **Ardour MCP เชื่อมต่อไม่ได้** | ยังไม่ได้เปิด OSC หรือพอร์ตไม่ตรง | เปิด Ardour $\rightarrow$ `Edit` $\rightarrow$ `Preferences` $\rightarrow$ `Control Surfaces` $\rightarrow$ ติ๊กเปิด **Open Sound Control (OSC)** พอร์ต `3819` บน `127.0.0.1` |
 | **`audio_assembler.py` แจ้งว่าไม่พบ FFmpeg** | ยังไม่ได้ติดตั้ง FFmpeg หรือไม่อยู่ใน `PATH` | ติดตั้งด้วย `winget install Gyan.FFmpeg` (Windows) หรือ `brew install ffmpeg` (macOS) แล้วเปิด Terminal ใหม่ |
 | **เสียงร้องหรือเสียงพากย์จมใต้ดนตรีประกอบ** | ความถี่ย่านกลางทับกันหรือเสียงดนตรีดังเกินไป | เปิด `"ducking": {"enabled": true}` และปรับ `polish.presence_3khz_db: 2.0`, `de_mud_250hz_db: -2.0` |

@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT_DIR))
 from harness.document_exporter import audit_document_formatting
 from harness.grounding_oracle import MusicGroundingOracle
 from harness.mermaid_guardian import MermaidUnicodeGuardian
+from scripts import colab_gdrive_worker
 
 REGISTRY_PATH = ROOT_DIR / "config" / "platforms_registry.json"
 
@@ -88,13 +89,16 @@ def cmd_status(_args: argparse.Namespace) -> int:
         "mmx": shutil.which("mmx") or "NOT_FOUND",
     }
 
+    colab_status = colab_gdrive_worker.check_status()
+
     report = {
         "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
         "local_tools": tools,
         "mcp_configured_servers": mcp_status,
         "api_keys_configured": env_status,
+        "colab_gdrive_gpu_worker": colab_status,
         "mode_readiness": {
-            "mode_1_automatic": any(env_status.values()) or any(bool(v) for v in mcp_status.values()) or tools["mmx"] != "NOT_FOUND",
+            "mode_1_automatic": any(env_status.values()) or any(bool(v) for v in mcp_status.values()) or tools["mmx"] != "NOT_FOUND" or colab_status["connected"],
             "mode_2_manual_master_prompt": True,
             "mode_3_hybrid_assembly": tools["ffmpeg"] != "NOT_FOUND" and tools["ffprobe"] != "NOT_FOUND",
             "multitrack_free_daw_mcp_ready": any(
@@ -102,6 +106,7 @@ def cmd_status(_args: argparse.Namespace) -> int:
                 for lst in mcp_status.values()
                 for s in lst
             ),
+            "colab_gdrive_gpu_ready": colab_status["connected"],
         },
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))

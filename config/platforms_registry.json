@@ -462,6 +462,30 @@
       "licensing_note": "Code is MIT; model weights are CC-BY-NC 4.0 (verify license before commercial use)."
     },
     {
+      "id": "colab_gdrive_gpu",
+      "name": "Google Colab GPU Offload (via Google Drive Folder Sync)",
+      "group": "dev_opensource",
+      "connection_methods": ["gdrive_watch_folder_rpc"],
+      "supported_modes": [1, 3],
+      "vocals": false,
+      "instrumental": true,
+      "thai_support": "n/a",
+      "stems_support": true,
+      "midi_export": true,
+      "multitrack_support": true,
+      "auth_type": "Google Drive for Desktop + Google Colab Runtime (Compute Units)",
+      "env_vars": ["COLAB_GDRIVE_BRIDGE_DIR"],
+      "prompt_spec": {
+        "style_max_chars": 400,
+        "format": "GPU Offload Tasks: demucs (htdemucs_6s/ft), musicgen (MusicGen-Large), stable_audio (Open 1.0), midi (Basic Pitch), master (Matchering)",
+        "supports_metatags": false,
+        "metatag_syntax": "File-based JSON RPC via Google Drive queue/ and completed/ folders",
+        "forbid_artist_names": true
+      },
+      "best_for": ["10-30x faster Demucs stem separation", "Free-credit MusicGen-Large & Stable Audio Open", "Audio-to-MIDI (Basic Pitch)", "Reference AI Mastering (Matchering)"],
+      "licensing_note": "TOS Notice: Remote SSH on Colab is allowed ONLY on paid tiers (Colab Pro/Pro+/Google AI Pro/Ultra), NEVER on Free Tier. Google Drive Folder Sync is 100% TOS-safe."
+    },
+    {
       "id": "google_lyria_api",
       "name": "Google Lyria (Gemini API / Vertex AI)",
       "group": "dev_opensource",
