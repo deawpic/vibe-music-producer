@@ -1,10 +1,10 @@
 ---
 name: sfx-ambience-library
-description: ออกแบบเสียงบรรยากาศ (Ambience), ซาวด์เอฟเฟกต์ (SFX) และลูปดนตรี ทั้งแบบใส่ใน Prompt และแบบค้นหา/ดาวน์โหลดไฟล์จริงฟรีลิขสิทธิ์ผ่าน SFXMint (CC0) และ Soundza MCP (คัดเลือกและปรับปรุงจาก C:\ai_skills: sfxmint & soundza)
+description: ออกแบบเสียงบรรยากาศ (Ambience), ซาวด์เอฟเฟกต์ (SFX) และลูปดนตรี ทั้งแบบใส่ใน Prompt และแบบค้นหา/ดาวน์โหลดไฟล์จริงฟรีลิขสิทธิ์ผ่าน SFXMint (CC0) และ Soundza MCP (คัดเลือกและปรับปรุงจาก antigravity-awesome-skills: sfxmint & soundza)
 ---
 
 # Skill: SFX, Ambience & Loop Library Producer
-*(Synthesized & upgraded from `C:\ai_skills\antigravity-awesome-skills\skills\sfxmint` & `soundza`)*
+*(Synthesized & upgraded from `antigravity-awesome-skills`: `sfxmint` & `soundza`)*
 
 ใช้ทักษะนี้เมื่อต้องการเพิ่มมิติเสียงประกอบฉาก (Ambience), เอฟเฟกต์เปลี่ยนผ่านท่อนเพลง (Risers, Impacts, Whooshes, Tape Stops) หรือหาวัตถุดิบ SFX ฟรีเชิงพาณิชย์มาประกอบใน **Mode 3: Hybrid Assembly**
 

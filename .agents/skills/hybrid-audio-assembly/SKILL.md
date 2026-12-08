@@ -1,10 +1,10 @@
 ---
 name: hybrid-audio-assembly
-description: โหมด 3 (Hybrid Assembly) — ตรวจสอบไฟล์เสียงดิบใน stocks/ วางแผน Timeline, ตัดต่อ Crossfade, ซ้อนเลเยอร์ SFX/Stems, Auto-Ducking, ปรับ EQ และมาสเตอร์ระดับ -14 LUFS ด้วย FFmpeg (คัดเลือกและปรับปรุงจาก C:\ai_skills: media-use/mixing.md + local.md + pro-motion)
+description: โหมด 3 (Hybrid Assembly) — ตรวจสอบไฟล์เสียงดิบใน stocks/ วางแผน Timeline, ตัดต่อ Crossfade, ซ้อนเลเยอร์ SFX/Stems, Auto-Ducking, ปรับ EQ และมาสเตอร์ระดับ -14 LUFS ด้วย FFmpeg (คัดเลือกและปรับปรุงจาก antigravity-awesome-skills: media-use/mixing.md + local.md + pro-motion)
 ---
 
 # Skill: Hybrid Audio Assembly & Studio Mastering (Mode 3)
-*(Synthesized from `C:\ai_skills`: `media-use/references/mixing.md`, `media-use/references/local.md` & `pro-motion/references/audio-first.md` §5)*
+*(Synthesized from `antigravity-awesome-skills`: `media-use/references/mixing.md`, `media-use/references/local.md` & `pro-motion/references/audio-first.md` §5)*
 
 ใช้ทักษะนี้ใน **Mode 3 (Hybrid Assembly)** เมื่อผู้ใช้สร้างไฟล์เสียงดิบ (Stock Files) จากแพลตฟอร์มภายนอก 1 แห่งหรือหลายแห่งรวมกัน (เช่น Intro จาก Stable Audio + เพลงร้องจาก Suno/ElevenLabs + โซโล่จาก Udio/AIVA + SFX จาก SFXMint/Soundza + เสียงอัดเอง) และต้องการให้ Agent ประกอบเป็นงานโปรดักชันระดับมาสเตอร์
 

@@ -1,6 +1,6 @@
 # คู่มือการใช้งานฉบับสมบูรณ์ — Vibe Music Producer Agent Harness (MANUAL)
 
-คู่มือนี้อธิบายขั้นตอนการใช้งาน **Vibe Music Producer** ตั้งแต่ระดับเริ่มต้นจนถึงโปรดิวเซอร์มืออาชีพ ครอบคลุม **3 โหมดการทำงาน (Automatic / Manual Master Prompt / Hybrid Assembly)**, **การแต่งเพลงแบบ Vibe + Multi-Track (เลียนแบบมนุษย์)**, **การตั้งค่า 3 MCP ฟรีอัตโนมัติ**, **การเชื่อมต่อแพลตฟอร์มทั้ง 7 กลุ่ม (29+ แพลตฟอร์ม)**, **ชุดเครื่องมือ Pro Studio 5 ด้าน**, รายงานการคัดเลือกทักษะจาก `C:\ai_skills`, และวิธีแก้ปัญหาที่พบบ่อย
+คู่มือนี้อธิบายขั้นตอนการใช้งาน **Vibe Music Producer** ตั้งแต่ระดับเริ่มต้นจนถึงโปรดิวเซอร์มืออาชีพ ครอบคลุม **3 โหมดการทำงาน (Automatic / Manual Master Prompt / Hybrid Assembly)**, **การแต่งเพลงแบบ Vibe + Multi-Track (เลียนแบบมนุษย์)**, **การตั้งค่า 3 MCP ฟรีอัตโนมัติ**, **การเชื่อมต่อแพลตฟอร์มทั้ง 7 กลุ่ม (29+ แพลตฟอร์ม)**, **ชุดเครื่องมือ Pro Studio 5 ด้าน**, รายงานการคัดเลือกทักษะจากคลัง AI Skills, และวิธีแก้ปัญหาที่พบบ่อย
 
 ---
 
@@ -10,7 +10,8 @@
 
 ```mermaid
 flowchart TD
-    Start["1. รับคำสั่ง Vibe / Reference Audio / Vibe Recipe"] --> TrackQ{"Single-Track หรือ<br/>Vibe + Multi-Track?"}
+    Start["1. รับคำสั่ง Vibe / Reference Audio / Vibe Recipe"] --> LyricsQ{"ให้แต่งเนื้อเพลงให้ไหม?<br/>(แต่งให้ / มีเนื้อแล้ว / บรรเลง)"}
+    LyricsQ --> TrackQ{"Single-Track หรือ<br/>Vibe + Multi-Track?"}
     TrackQ -- "Single-Track" --> Mode{"2. เลือกโหมดการทำงาน"}
     TrackQ -- "Vibe + Multi-Track" --> MT["4-Stage Multi-Track Plan<br/>Ideation -> Stem Split -> Overdub/MIDI -> Mix"]
     MT --> Mode
@@ -259,9 +260,9 @@ python scripts/daw_mcp_setup.py generate-config --client claude-code --daws audi
 
 ---
 
-## 7. รายงานการสแกนและคัดเลือกทักษะจาก `C:\ai_skills` (12 Modular Skills)
+## 7. รายงานการสแกนและคัดเลือกทักษะจากคลัง AI Skills (13 Modular Skills)
 
-จากการสแกนคลังทักษะใน `C:\ai_skills` (`antigravity-awesome-skills`, `antigravity-skills`, และ `forensic-ai-skills`) ร่วมกับข้อกำหนดแพลตฟอร์มทั้งหมด ได้สังเคราะห์เป็น **12 Modular Skills** ใน `.agents/skills/`:
+จากการสแกนคลังทักษะมาตรฐาน (`antigravity-awesome-skills`, `antigravity-skills`, และ `forensic-ai-skills`) ร่วมกับข้อกำหนดแพลตฟอร์มและหลักการแต่งเพลงไทยมืออาชีพ ได้สังเคราะห์เป็น **13 Modular Skills** ใน `.agents/skills/`:
 
 | # | ทักษะใน Agent (`.agents/skills/`) | แหล่งต้นทางที่คัดเลือก / สังเคราะห์ | สิ่งที่นำมาปรับใช้ใน Agent |
 | :--- | :--- | :--- | :--- |
@@ -277,6 +278,7 @@ python scripts/daw_mcp_setup.py generate-config --client claude-code --daws audi
 | 10 | `free-daw-mcp-setup` | สังเคราะห์จาก `daw_mcp_free.txt` + `mcp-config-guard` | ตั้งค่า Audionaut, Audacity 4, Ardour (OSC) และ `audio-studio-mcp` ผ่าน `scripts/daw_mcp_setup.py` |
 | 11 | `free-3mcp-bootstrap` | สังเคราะห์จาก `sfxmint`, `soundza`, `daw_mcp_free.txt` | ตรวจและผสาน **3 MCP ฟรีอัตโนมัติ** (SFXMint / Soundza / Audionaut) โดยไม่ทับของเดิมและสำรอง `.bak` |
 | 12 | `studio-pro-toolkit` | สังเคราะห์จาก `pro-motion`, `media-use` + Local FFmpeg/Demucs | คู่มือ 5 เครื่องมือ Pro: BPM/Key Beat-Match, Demucs Stems, 16 Vibe Recipes, Release Kit และ Reference Blueprint |
+| 13 | `thai-prose-songwriter` | Custom Thai Songwriting Standard (Prose-to-Lyrics) | แปลงข้อความร้อยแก้วเป็นเนื้อเพลงไทย (กลอนเพลง/กลอนสุภาพ 6–9 พยางค์) รักษา Core Meaning ครบ 100% พร้อม 4-Step Workflow และตารางตรวจความครบถ้วนท้ายเพลง |
 
 ---
 

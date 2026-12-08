@@ -1,10 +1,10 @@
 ---
 name: lyrics-to-song-blueprint
-description: แปลงข้อความดิบ บทกวี ไดอารี่ หรือบรีฟสั้นๆ เป็น Music Production Blueprint พร้อม Energy Map และสูตรคำนวณห้องดนตรี (คัดเลือกและปรับปรุงจาก C:\ai_skills: suno-lyrics-to-song + pro-motion)
+description: แปลงข้อความดิบ บทกวี ไดอารี่ หรือบรีฟสั้นๆ เป็น Music Production Blueprint พร้อม Energy Map และสูตรคำนวณห้องดนตรี (คัดเลือกและปรับปรุงจาก antigravity-awesome-skills: suno-lyrics-to-song + pro-motion)
 ---
 
 # Skill: Raw Idea & Lyrics to Music Production Blueprint
-*(Adapted from `C:\ai_skills\antigravity-awesome-skills\skills\suno-lyrics-to-song` & `pro-motion/assets/template/audio-plan.md`)*
+*(Adapted from `antigravity-awesome-skills`: `suno-lyrics-to-song` & `pro-motion/assets/template/audio-plan.md`)*
 
 ใช้ทักษะนี้เมื่อผู้ใช้ส่งข้อความดิบ บทความ ไดอารี่ บทกวี สคริปต์วิดีโอ หรือบรีฟสั้นๆ มาให้ เพื่อแปลงเป็น **พิมพ์เขียวโปรดักชันเพลง (Music Production Blueprint)** ที่ใช้ได้ทั้งใน Mode 1, Mode 2 และ Mode 3
 
@@ -18,7 +18,7 @@ description: แปลงข้อความดิบ บทกวี ได�
    - `[Verse 2]` $\rightarrow$ ขยายเรื่องราวหรือมุมมองใหม่
    - `[Bridge]` $\rightarrow$ จุดหักมุม / เบรกดนตรี / เปลี่ยนคอร์ด
    - `[Final Chorus & Outro]` $\rightarrow$ จุดไคลแมกซ์สูงสุดและท่อนจบที่สมบูรณ์
-3. **เกลาคำลงจังหวะ:** ส่งผ่านหลักคุมพยางค์และฉันทลักษณ์ใน `universal-lyricist` โดยคงความหมายต้นฉบับของผู้ใช้ไว้ครบถ้วน
+3. **เกลาคำลงจังหวะ:** ส่งผ่านหลักคุมพยางค์และฉันทลักษณ์ใน `universal-lyricist` — และหากต้นฉบับเป็น **ข้อความร้อยแก้วภาษาไทย** ให้ปฏิบัติตามเวิร์กโฟลว์ 4 ขั้นตอน (กลอนเพลง 6–9 พยางค์/วรรค + ตารางตรวจความครบถ้วนของความหมายท้ายเพลง) ใน `.agents/skills/thai-prose-songwriter/SKILL.md` โดยคงความหมายต้นฉบับของผู้ใช้ไว้ครบถ้วน
 
 ## 2. การวาง Energy Map & Bar Timing (เทคนิคจาก `pro-motion`)
 คำนวณความยาวต่อ 1 ห้องดนตรี (4/4) เพื่อวางจุดตัดต่อและจุดดรอปให้แม่นยำ:

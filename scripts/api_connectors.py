@@ -161,7 +161,7 @@ def cmd_stable_audio(args: argparse.Namespace) -> int:
 
 
 def cmd_minimax(args: argparse.Namespace) -> int:
-    """Wrapper for MiniMax `mmx` CLI adapted from C:\\ai_skills\\...\\mmx-cli."""
+    """Wrapper for MiniMax `mmx` CLI adapted from `antigravity-awesome-skills/mmx-cli`."""
     guard_paid_action(args.prompt, args.confirm_spend, "MiniMax Music (mmx)", max_chars=500)
     mmx_bin = shutil.which("mmx")
     if not mmx_bin:
@@ -186,7 +186,7 @@ def cmd_minimax(args: argparse.Namespace) -> int:
 
 
 def cmd_sfxmint_search(args: argparse.Namespace) -> int:
-    """Keyless CC0 SFX search adapted from C:\\ai_skills\\...\\sfxmint."""
+    """Keyless CC0 SFX search adapted from `antigravity-awesome-skills/sfxmint`."""
     params = {
         "q": args.query,
         "response": "structured",

@@ -1,18 +1,18 @@
 ---
 name: vibe-brainstorming
-description: แตกไอเดียเพลงแบบ Vibe Producing รองรับทุกแนวเพลงทั่วโลกและไทย พร้อม Sound Palette, Fusion Engine และคอนเซปต์ 3 มุมมอง (คัดเลือกและปรับปรุงจาก C:\ai_skills: brainstorming + pro-motion)
+description: แตกไอเดียเพลงแบบ Vibe Producing รองรับทุกแนวเพลงทั่วโลกและไทย พร้อม Sound Palette, Fusion Engine และคอนเซปต์ 3 มุมมอง (คัดเลือกและปรับปรุงจาก antigravity-awesome-skills: brainstorming + pro-motion)
 ---
 
 # Skill: Vibe Producing & Sound Brainstorming
-*(Synthesized & adapted from `C:\ai_skills\antigravity-awesome-skills\skills\brainstorming` & `pro-motion/references/audio-first.md`)*
+*(Synthesized & adapted from `antigravity-awesome-skills`: `brainstorming` & `pro-motion/references/audio-first.md`)*
 
 ใช้ทักษะนี้เมื่อผู้ใช้เริ่มต้นจากความรู้สึกสั้นๆ ไอเดียคร่าวๆ ฉากในหัว หรือสไตล์เพลงแบบ **Vibe Coding** (เช่น *"อยากได้เพลงขับรถกลางคืน ฟีลเหงาๆ เท่ๆ"*, *"บีตเกมไซเบอร์พังก์มันส์ๆ 60 วิ"*)
 
 ## 1. Vibe Intake (ถามน้อยที่สุด ตัดสินใจให้ฉลาดที่สุด)
-หากข้อมูลยังกว้าง ให้ตั้งคำถามกระชับไม่เกิน **3 ข้อ** เฉพาะจุดที่จำเป็นจริง:
-1. **รูปแบบการแต่ง (Single-Track vs Vibe + Multi-Track):** อยากได้แบบ **Single-Track (เพลงรวมก้อนเดียว จบเร็ว)** หรือแบบ **Vibe + Multi-Track (เลียนแบบมนุษย์ — แยกแทร็ก Stems/MIDI แก้เฉพาะชิ้น เติมไลน์ และมิกซ์แยกแทร็ก)**? *(หากเลือก Multi-Track ให้โหลด `multitrack-vibe-composer` ต่อทันที)*
-2. **โหมดเป้าหมาย:** อยากให้ Agent สร้างเพลงอัตโนมัติ (Mode 1), ขอ Master Prompt ไปรันเอง (Mode 2), หรือมีไฟล์เสียงดิบ/Stems มารวมเป็นงานจริง (Mode 3 / Free DAW MCP)?
-3. **เสียงร้อง & การใช้งาน:** ต้องการเพลงที่มีเนื้อร้อง (ภาษาไทย / อังกฤษ / สองภาษา ฯลฯ) หรือดนตรีบรรเลง (Instrumental / BGM / OST) และจะนำไปใช้ฟังส่วนตัว คลิป หรือเชิงพาณิชย์?
+ก่อนเริ่มสร้างเพลงทุกครั้ง ให้ถามคำถามคัดกรองสั้นๆ เฉพาะจุดที่ผู้ใช้ยังไม่ได้ระบุ (สูงสุด **3 ข้อ**):
+1. **เนื้อเพลง (ต้องถามเสมอหากผู้ใช้ยังไม่ระบุ):** *"ต้องการให้ Agent **แต่งเนื้อเพลงให้** (จากไอเดียหรือจากข้อความร้อยแก้ว), คุณ**มีเนื้อเพลงอยู่แล้ว**, หรือต้องการเป็น **ดนตรีบรรเลงล้วน (Instrumental)** ครับ?"* *(หากให้แต่งเนื้อเพลงไทยจากร้อยแก้ว ให้เปิดใช้ `thai-prose-songwriter` ทันที)*
+2. **รูปแบบการแต่ง (Single-Track vs Vibe + Multi-Track):** อยากได้แบบ **Single-Track (เพลงรวมก้อนเดียว จบเร็ว)** หรือแบบ **Vibe + Multi-Track (เลียนแบบมนุษย์ — แยกแทร็ก Stems/MIDI แก้เฉพาะชิ้น เติมไลน์ และมิกซ์แยกแทร็ก)**? *(หากเลือก Multi-Track ให้โหลด `multitrack-vibe-composer` ต่อทันที)*
+3. **โหมดเป้าหมาย & การใช้งาน:** อยากให้สร้างอัตโนมัติ (Mode 1), ขอ Master Prompt ไปรันเอง (Mode 2), หรือประกอบไฟล์ดิบ/Stems (Mode 3 / Free DAW MCP) และจะใช้ฟังส่วนตัว คลิป หรือเชิงพาณิชย์?
 
 ## 2. Universal Genre & Fusion Engine (รองรับทุกแนว ทุกสไตล์)
 ไม่ต้องจำกัดกรอบแนวเพลงเดิมๆ สามารถผสมผสานแนวเพลง (Genre Fusion) เพื่อสร้างซาวด์ที่เป็นเอกลักษณ์ได้:

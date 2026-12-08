@@ -1,10 +1,10 @@
 ---
 name: master-prompt-architect
-description: โหมด 2 (Manual Master Prompt) — สร้าง Master Prompt แบบ Copy-Paste ที่ปรับจูนให้ตรงโครงสร้างและข้อจำกัดตัวอักษรของทุกแพลตฟอร์มใน vibe-music-platforms.txt พร้อมส่งออกไฟล์ Markdown สะอาดลง ./output/ (คัดเลือกและปรับปรุงจาก C:\ai_skills: prompt-engineering-patterns, enhance-prompt, pro-motion + suno-studio-producer)
+description: โหมด 2 (Manual Master Prompt) — สร้าง Master Prompt แบบ Copy-Paste ที่ปรับจูนให้ตรงโครงสร้างและข้อจำกัดตัวอักษรของทุกแพลตฟอร์มใน config/platforms_registry.json พร้อมส่งออกไฟล์ Markdown สะอาดลง ./output/ (คัดเลือกและปรับปรุงจาก antigravity-awesome-skills: prompt-engineering-patterns, enhance-prompt, pro-motion + suno-studio-producer)
 ---
 
 # Skill: Master Prompt Architect (Mode 2 — Any Platform)
-*(Synthesized from `C:\ai_skills`: `prompt-engineering-patterns`, `enhance-prompt`, `pro-motion/references/audio-first.md` §4 & `suno-studio-producer`)*
+*(Synthesized from `antigravity-awesome-skills`: `prompt-engineering-patterns`, `enhance-prompt`, `pro-motion/references/audio-first.md` §4 & `suno-studio-producer`)*
 
 ใช้ทักษะนี้ใน **Mode 2 (Manual Master Prompt)** หรือเมื่อผู้ใช้ต้องการนำ Prompt ไปสร้างเพลง/แยกสเต็ม/ทดลองหลายแพลตฟอร์มด้วยตนเอง โดยไม่ต้องตั้งค่า API Key หรือ MCP
 
@@ -29,6 +29,7 @@ description: โหมด 2 (Manual Master Prompt) — สร้าง Master Pr
 | **AIVA** | Orchestral / Game MIDI Spec | Ensemble Instrumentation, Scale/Key, BPM, Dynamic Articulation และคำแนะนำส่งออกไฟล์ `.mid` เข้า DAW |
 
 ## 3. ขั้นตอนส่งมอบ Master Prompt Pack (Mode 2)
+0. **ถามเรื่องเนื้อเพลงก่อนเสมอ:** หากผู้ใช้ยังไม่ได้ระบุว่าต้องการให้แต่งเนื้อเพลงให้ มีเนื้อเพลงมาเอง หรือต้องการดนตรีบรรเลงล้วน ให้ถามยืนยันก่อนสร้าง Master Prompt Pack ทุกครั้ง
 1. **สร้างชุด Master Prompt:**
    - หากผู้ใช้ระบุแพลตฟอร์มชัดเจน $\rightarrow$ สร้าง Prompt เฉพาะแพลตฟอร์มนั้นพร้อมตัวเลือก 2 สไตล์ (Safe Signature vs Bold Fusion)
    - หากผู้ใช้ไม่ระบุ $\rightarrow$ คัดเลือก **Top 3 แพลตฟอร์มที่เหมาะที่สุด** (เช่น 1 ตัวเลือกมีเสียงร้อง + 1 ตัวเลือกบรรเลง/BGM + 1 ตัวเลือกฟรี/Open-Source)

@@ -4,7 +4,7 @@ Agent Harness ระดับโปรดักชันที่เปลี่
 
 - **สร้างเพลงได้ทุกแนว ทุกสไตล์ ทั่วโลก:** T-Pop, Thai Indie, ลูกทุ่ง, หมอลำ Fusion, K-Pop, J-Pop/City Pop, Pop, Hip-Hop/Trap/Drill, R&B/Neo-Soul, Lo-fi, EDM/House/Techno/DnB/Phonk/Synthwave, Rock/Metal/Shoegaze, Jazz/Bossa Nova/Funk, Orchestral/Film Score, Game OST/8-bit, Ambient และ Cross-Genre Fusion
 - **ไม่จำกัดแค่ Suno (รองรับ 29+ แพลตฟอร์มทั้ง 7 กลุ่ม):** ครอบคลุม 4 กลุ่มแพลตฟอร์มแต่งเพลงหลัก, คลังเสียงฟรี **Soundza / SFXMint MCP**, แพลตฟอร์ม **AI DAW แบบ Vibe + Multi-Track** (Suno Studio, Soundverse, Veena, ACE Studio, MusicCreator) และ **Free / Open-Source DAW MCP** (Audionaut, Audacity 4, Ardour, `audio-studio-mcp`)
-- **แต่งเพลงแบบ "Vibe + Multi-Track" (เลียนแบบมนุษย์):** Agent จะถามก่อนเริ่มเสมอว่าอยากทำแบบ **Single-Track (จบไว)** หรือ **Vibe + Multi-Track (แยก Stems/MIDI แก้เฉพาะชิ้น Overdub และมิกซ์/มาสเตอร์แยกแทร็ก)**
+- **ถามความต้องการก่อนเริ่มเสมอ (Proactive Intake):** Agent จะถามก่อนเริ่มเสมอว่า **(1) ต้องการให้แต่งเนื้อเพลงให้หรือไม่** (แต่งให้ใหม่ / แปลงจากร้อยแก้ว / ใช้เนื้อของผู้ใช้ / ดนตรีบรรเลงล้วน) และ **(2) ต้องการแต่งแบบ `Single-Track` (จบไว) หรือ `Vibe + Multi-Track` (เลียนแบบมนุษย์ — แยก Stems/MIDI แก้เฉพาะชิ้น Overdub และมิกซ์/มาสเตอร์แยกแทร็ก)**
 - **ทำงานครบ 3 โหมด:** 1) **Automatic**, 2) **Manual Master Prompt**, และ 3) **Hybrid Assembly** (ประกอบงานจาก Stock Files / Stems ด้วย FFmpeg หรือ Free DAW MCP จนได้มาสเตอร์ `-14 LUFS`)
 - **ชุด Pro Studio 5 ด้าน + 3 MCP ฟรีอัตโนมัติ:** วัด BPM/Key & Auto Beat-Match, แยก Stems ฟรีในเครื่องด้วย Demucs, คลัง **16 Vibe Recipes**, สร้าง **Release Kit** (`.lrc`/`.srt`/ปก/AI Disclosure), ถอด Reference Blueprint แบบถูกกฎหมาย และสคริปต์ตั้งค่า **3 MCP ฟรี (SFXMint / Soundza / Audionaut)** อัตโนมัติโดยไม่ต้องใช้ API Key หรือบัตรเครดิต
 
@@ -14,7 +14,8 @@ Agent Harness ระดับโปรดักชันที่เปลี่
 
 ```mermaid
 flowchart TD
-    User["User Vibe Prompt / Reference Audio<br/>(หรือเลือกจาก 16 Vibe Recipes)"] --> TrackChoice{"Single-Track หรือ<br/>Vibe + Multi-Track?"}
+    User["User Vibe Prompt / Reference Audio<br/>(หรือเลือกจาก 16 Vibe Recipes)"] --> LyricsChoice{"ให้แต่งเนื้อเพลงให้ไหม?<br/>(แต่งให้ / มีเนื้อแล้ว / บรรเลง)"}
+    LyricsChoice --> TrackChoice{"Single-Track หรือ<br/>Vibe + Multi-Track?"}
     TrackChoice -- "Single-Track" --> ModeSwitch{"เลือกโหมดการทำงาน"}
     TrackChoice -- "Vibe + Multi-Track" --> MTFlow["4-Stage Multi-Track Plan<br/>Ideation -> Stem Split -> Overdub/MIDI -> Mix"]
     MTFlow --> ModeSwitch
@@ -84,6 +85,7 @@ python scripts/bootstrap_free_mcps.py install --client antigravity --apply
 | เป้าหมาย | ตัวอย่างคำสั่งภาษาธรรมชาติ |
 | :--- | :--- |
 | **เริ่มไวจาก 16 Vibe Recipes** | *"ขอดู Vibe Recipes ทั้งหมด แล้วใช้สูตร `thai-indie-rain-88` แต่งเพลงเรื่องรอรถไฟฟ้าคืนฝนตก"* |
+| **แปลงร้อยแก้วเป็นเนื้อเพลงไทย** | *"เอาข้อความไดอารี่/บทความนี้ไปแต่งเป็นเนื้อเพลงไทยที่รักษาความหมายเดิมครบทุกประเด็น พร้อมสรุปตรวจความครบถ้วนท้ายเพลง"* |
 | **Mode 1: สร้างเพลงอัตโนมัติ** | *"Mode 1: แต่งเพลง Synthwave ผสม Thai Indie 108 BPM ร้องไทย ใช้ Suno หรือ ElevenLabs"* |
 | **Mode 2: Master Prompt ทุกค่าย** | *"Mode 2: ทำ Master Prompt เพลงหมอลำผสม UK Garage สำหรับ Suno, Udio และ Google Flow Music"* |
 | **Vibe + Multi-Track (เลียนแบบมนุษย์)** | *"แต่งเพลง Neo-Soul แบบ Multi-Track แยก Stems ด้วย Demucs/Audionaut แล้วมิกซ์แยกแทร็ก"* |
@@ -97,15 +99,15 @@ python scripts/bootstrap_free_mcps.py install --client antigravity --apply
 
 | โฟลเดอร์ / ไฟล์ | บทบาทหน้าที่ |
 | :--- | :--- |
-| `AGENTS.md` | กฎหลัก 3 โหมด, Multi-Track Intake, 12-Skill Matrix, Approval Gate และมาตรฐาน HarnessMaster 8 Pillars |
+| `AGENTS.md` | กฎหลัก 3 โหมด, Multi-Track Intake, 13-Skill Matrix, Approval Gate และมาตรฐาน HarnessMaster 8 Pillars |
 | `README.md` | ภาพรวมโปรเจกต์ สถาปัตยกรรม และ Quick Start (ไฟล์นี้) |
-| `MANUAL.md` | คู่มือการใช้งานฉบับสมบูรณ์ทุกโหมด การตั้งค่าทุกแพลตฟอร์ม และรายงานทักษะจาก `C:\ai_skills` |
+| `MANUAL.md` | คู่มือการใช้งานฉบับสมบูรณ์ทุกโหมด การตั้งค่าทุกแพลตฟอร์ม และรายงานทักษะที่คัดเลือก |
 | `.env.example` | แม่แบบตัวแปร API Key และ Ardour OSC (คัดลอกเป็น `.env` เฉพาะเมื่อใช้งาน) |
 | `.gitignore` | ป้องกัน Secret/Key, `.bak`, ไฟล์เสียงขนาดใหญ่, ไฟล์ DAW Cache, โมเดล AI และ Python venv |
 | `config/platforms_registry.json` | ฐานข้อมูลกลางของ **29+ แพลตฟอร์มทั้ง 7 กลุ่ม** (ขีดจำกัดตัวอักษร, สิทธิ์, โหมด และช่องทางเชื่อมต่อ) |
 | `config/mcp_templates/` | แม่แบบ MCP พร้อมใช้ (`antigravity_desktop_mcp.json`, `agy_cli_settings.json`, `free_3mcp_starter.json`, `free_daw_mcp_bundle.json`) |
 | `presets/vibe_recipes.json` | คลัง **16 Vibe Recipes** สำเร็จรูปพร้อม Style Prompt, BPM, Key และ Mode 3 Polish Preset |
-| `.agents/skills/` | คลัง **12 Modular Skills** ครอบคลุมตั้งแต่ Brainstorming, Multi-Track, Free DAW MCP ถึง Release Kit |
+| `.agents/skills/` | คลัง **13 Modular Skills** ครอบคลุมตั้งแต่ Brainstorming, นักแต่งเพลงไทยจากร้อยแก้ว (`thai-prose-songwriter`), Multi-Track, Free DAW MCP ถึง Release Kit |
 | `harness/` | 5 โมดูล Guardrails (`mermaid_guardian`, `document_exporter`, `cache`, `grounding_oracle`, `test_guardian`) |
 | `scripts/` | 9 เครื่องมือ Python พร้อมรัน (`bootstrap_free_mcps`, `platform_router`, `daw_mcp_setup`, `api_connectors`, `audio_assembler`, `audio_analyzer`, `stem_splitter`, `preset_manager`, `release_kit`) |
 | `stocks/` | โฟลเดอร์วางไฟล์เสียงดิบและ Stems ของ Mode 3 (**Read-Only** — Agent จะไม่แก้ไขหรือลบต้นฉบับ) |
@@ -126,4 +128,4 @@ python scripts/bootstrap_free_mcps.py install --client antigravity --apply
 
 ## คู่มือฉบับเต็ม
 
-อ่านคู่มือทีละขั้นตอน ตัวอย่าง JSON Assembly Plan แบบ Beat-Match + Stem Mixer, วิธีเปิด OSC บน Ardour, ตาราง 16 Vibe Recipes, รายงานคัดเลือกทักษะจาก `C:\ai_skills` และวิธีแก้ปัญหาทั้งหมดได้ที่ **[MANUAL.md](MANUAL.md)**
+อ่านคู่มือทีละขั้นตอน ตัวอย่าง JSON Assembly Plan แบบ Beat-Match + Stem Mixer, วิธีเปิด OSC บน Ardour, ตาราง 16 Vibe Recipes, รายงานทักษะทั้ง 13 โมดูล และวิธีแก้ปัญหาได้ที่ **[MANUAL.md](MANUAL.md)**

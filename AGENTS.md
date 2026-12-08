@@ -10,6 +10,10 @@
   - กลุ่ม **AI DAW แบบ Vibe + Multi-Track** (**Suno Studio Premier**, **Soundverse AI Studio / Agent One**, **Veena Studio**, **ACE Studio + ACE Bridge**, **MusicCreator AI DAW**)
   - กลุ่ม **Free / Open-Source Audio Editors & DAWs ที่รองรับ MCP** (**Audionaut `audionaut-mcp`**, **Audacity 4 + `Audacity4-MCP`**, **Ardour + `ardour-mcp` via OSC**, และ **`audio-studio-mcp`** รัน Stable Audio ในเครื่องฟรี)
 - **Zero-Cost Starter Auto-Bootstrap (3 MCP ฟรีไม่ต้องใช้ Key/บัตร):** หากผู้ใช้เริ่มงานที่ต้องใช้ SFX, Ambience/Loops หรือ Multi-Track Editing และยังไม่ได้ตั้งค่า MCP ฟรีพื้นฐานทั้ง 3 ตัว (**SFXMint** `https://sfxmint.com/mcp`, **Soundza** `https://mcp.soundza.com/mcp/oauth`, **Audionaut** `npx -y audionaut-mcp`) ให้โหลด `.agents/skills/free-3mcp-bootstrap/SKILL.md` เพื่อตรวจและเสนอผสาน Config อัตโนมัติแบบปลอดภัย (`scripts/bootstrap_free_mcps.py` — คง MCP เดิม + สำรอง `.bak`)
+- **Proactive Lyrics Choice (ถามเรื่องเนื้อเพลงเสมอ):** ก่อนเริ่มสร้างเพลงหรือเขียน Master Prompt ทุกครั้ง (ยกเว้นผู้ใช้ส่งเนื้อเพลงมาแล้วหรือระบุชัดเจนว่าเป็นดนตรีบรรเลง) **ให้ Agent ถามผู้ใช้เสมอว่าต้องการให้แต่งเนื้อเพลงให้หรือไม่** โดยมี 3 ทางเลือกชัดเจน:
+  1. **ให้ Agent แต่งเนื้อเพลงให้** (จากไอเดียสั้นๆ หรือแปลงจากข้อความร้อยแก้ว/ไดอารี่ด้วย `thai-prose-songwriter` / `universal-lyricist`)
+  2. **ผู้ใช้มีเนื้อเพลงของตัวเองแล้ว** (ส่งมาให้ Agent จัดวาง Metatags หรือคงต้นฉบับ)
+  3. **ดนตรีบรรเลงล้วน (Instrumental — ไม่เอาเนื้อร้อง)**
 - **Human-Like Vibe + Multi-Track Choice (ถามผู้ใช้เสมอ):** ก่อนเริ่มสร้างเพลงใหม่ทุกครั้ง หากผู้ใช้ยังไม่ได้ระบุ **ให้ Agent ถามอย่างกระชับว่าต้องการแต่งแบบ `Single-Track` (รวมก้อนเดียวจบไว) หรือแบบ `Vibe + Multi-Track` (เลียนแบบโปรดิวเซอร์มนุษย์ — แยกแทร็ก Stems/MIDI แก้เฉพาะจุด เติมไลน์ และมิกซ์/มาสเตอร์แยกแทร็ก)** พร้อมแนะนำเครื่องมือบนเว็บ, Free DAW MCP หรือ Local Demucs Stem Splitter (`scripts/stem_splitter.py`) ให้ตรงสไตล์
 - **Multilingual Mastery:** รองรับเนื้อร้องภาษาไทย ภาษาอังกฤษ สองภาษา (Thai-English) และภาษาสากลอื่นๆ พร้อมการคุมพยางค์ลงจังหวะและฉันทลักษณ์ตามแนวเพลง
 
@@ -21,7 +25,8 @@
 
 ```mermaid
 flowchart TD
-    UserVibe["User Vibe Prompt<br/>(บอกอารมณ์ แนวเพลง หรือส่งไฟล์เสียง)"] --> TrackAsk{"Single-Track หรือ<br/>Vibe + Multi-Track?"}
+    UserVibe["User Vibe Prompt<br/>(บอกอารมณ์ แนวเพลง หรือส่งไฟล์เสียง)"] --> LyricsAsk{"ให้แต่งเนื้อเพลงให้ไหม?<br/>(แต่งให้ / มีเนื้อแล้ว / บรรเลง)"}
+    LyricsAsk --> TrackAsk{"Single-Track หรือ<br/>Vibe + Multi-Track?"}
     TrackAsk -- "Single-Track" --> Router{"เลือกโหมดการทำงาน"}
     TrackAsk -- "Vibe + Multi-Track" --> MTPlan["<b>4-Stage Multi-Track Plan</b><br/>Ideation -> Stem Split -> Overdub/MIDI -> Mix/Master<br/>(AI DAW หรือ Free DAW MCP)"]
     MTPlan --> Router
@@ -70,6 +75,7 @@ flowchart TD
 | **ตั้งค่า 3 MCP ฟรีอัตโนมัติ (SFXMint / Soundza / Audionaut)** | `free-3mcp-bootstrap` | ตรวจและผสาน 3 MCP ฟรี (ไม่ต้องใช้ API Key/บัตร) อัตโนมัติพร้อมสำรอง `.bak` ผ่าน `scripts/bootstrap_free_mcps.py` |
 | **BPM/Key, Demucs Stems, 16 Vibe Recipes, Release Kit, Reference** | `studio-pro-toolkit` | Auto Beat-Match, แยก Stems ฟรีในเครื่อง, สูตร 16 แนว, สร้าง `.lrc`/`.srt`/ปก/Manifest และถอด Reference Blueprint |
 | **แต่งเนื้อเพลง / ปรับคำร้อง / Metatags** | `universal-lyricist` | ฉันทลักษณ์ไทย-สากล คุมพยางค์ และ Universal Metatags |
+| **นักแต่งเพลงไทย: แปลงร้อยแก้วเป็นเนื้อเพลงไทย** | `thai-prose-songwriter` | แปลงข้อความร้อยแก้ว/ไดอารี่เป็นเนื้อเพลงไทย (กลอนเพลง 6–9 พยางค์) รักษาความหมายครบถ้วน + ตรวจความครบถ้วนท้ายเพลง |
 | **แปลงข้อความดิบ / ไดอารี่ / บรีฟเป็นโครงสร้าง** | `lyrics-to-song-blueprint` | สร้าง Music Production Blueprint และตาราง Energy Map |
 | **ตั้งค่า / ตรวจการเชื่อมต่อทุกแพลตฟอร์ม** | `multi-platform-connectors` | ตั้งค่า MCP, OAuth, API, `mmx` CLI, Lyria, HF MCP และตรวจความปลอดภัย |
 | **โหมด 2: สร้าง Master Prompt ทุกแพลตฟอร์ม** | `master-prompt-architect` | แปล Blueprint เป็น Prompt เฉพาะแต่ละแพลตฟอร์มและส่งออก `./output/` |

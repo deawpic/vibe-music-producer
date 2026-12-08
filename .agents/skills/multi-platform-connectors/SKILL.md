@@ -1,10 +1,10 @@
 ---
 name: multi-platform-connectors
-description: คู่มือเชื่อมต่อแพลตฟอร์มสร้างเพลงและซาวด์เอฟเฟกต์ทั้ง 4 กลุ่ม (อ้างอิง vibe-music-platforms.txt) ผ่าน MCP, OAuth, REST API, CLI และ Local Open-Source พร้อมการตรวจความปลอดภัย Config (คัดเลือกจาก C:\ai_skills: mmx-cli, gemini-api-dev, hf-mcp, soundza, sfxmint, mcp-config-guard, mcp-wire-check)
+description: คู่มือเชื่อมต่อแพลตฟอร์มสร้างเพลงและซาวด์เอฟเฟกต์ทั้ง 7 กลุ่ม (อ้างอิง config/platforms_registry.json) ผ่าน MCP, OAuth, REST API, CLI และ Local Open-Source พร้อมการตรวจความปลอดภัย Config (คัดเลือกจาก antigravity-awesome-skills: mmx-cli, gemini-api-dev, hf-mcp, soundza, sfxmint, mcp-config-guard, mcp-wire-check)
 ---
 
 # Skill: Multi-Platform Music Connectors (MCP, OAuth, API, CLI & Local)
-*(Synthesized from `vibe-music-platforms.txt` + `C:\ai_skills`: `mmx-cli`, `gemini-api-dev`, `hf-mcp`, `soundza`, `sfxmint`, `muapi-media`, `mcp-config-guard`, `mcp-wire-check`)*
+*(Synthesized from `config/platforms_registry.json` + `antigravity-awesome-skills`: `mmx-cli`, `gemini-api-dev`, `hf-mcp`, `soundza`, `sfxmint`, `muapi-media`, `mcp-config-guard`, `mcp-wire-check`)*
 
 ใช้ทักษะนี้เพื่อตรวจสอบสถานะการเชื่อมต่อ ตั้งค่า MCP/OAuth/API/CLI เลือกแพลตฟอร์มให้เหมาะกับงาน หรือแก้ปัญหา Authentication ของทุกแพลตฟอร์ม
 
